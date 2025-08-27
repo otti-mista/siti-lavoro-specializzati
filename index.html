@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siti Ricerca Lavoro Specializzati</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .filter-section {
+            padding: 20px;
+            background: #f8f9ff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .search-box {
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .search-input {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            width: 300px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            border-color: #667eea;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+        }
+        
+        th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        tr:hover {
+            background-color: #e2e8f0;
+            transform: scale(1.01);
+            transition: all 0.3s;
+        }
+        
+        .sector-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 2px;
+            color: white;
+        }
+        
+        .settore-ristorazione { background: #f59e0b; }
+        .settore-moda { background: #ec4899; }
+        .settore-categorie { background: #10b981; }
+        .settore-arte { background: #8b5cf6; }
+        .settore-gdo { background: #06b6d4; }
+        .settore-informatica { background: #3b82f6; }
+        .settore-cooperative { background: #84cc16; }
+        .settore-sociale { background: #f97316; }
+        .settore-generico { background: #6b7280; }
+        .settore-beauty { background: #db2777; }
+        .settore-finanza { background: #059669; }
+        .settore-internazionale { background: #7c3aed; }
+        
+        .link-cell a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-all;
+            font-size: 13px;
+        }
+        
+        .link-cell a:hover {
+            text-decoration: underline;
+            color: #7c3aed;
+        }
+        
+        .tipo-cell {
+            font-size: 13px;
+            color: #374151;
+            line-height: 1.4;
+        }
+        
+        .stats {
+            padding: 20px;
+            background: #f8f9ff;
+            text-align: center;
+            color: #4b5563;
+        }
+        
+        .note {
+            margin: 15px 20px;
+            padding: 15px;
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .search-input {
+                width: 250px;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Siti Specializzati per Ricerca Lavoro</h1>
+            <p>Raccolta aggiornata di portali tematici per la ricerca di opportunità professionali</p>
+        </div>
+        
+        <div class="filter-section">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Cerca per settore, tipo o sito...">
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterTable('all')">Tutti</button>
+                <button class="filter-btn" onclick="filterTable('ristorazione')">Ristorazione/Turismo</button>
+                <button class="filter-btn" onclick="filterTable('moda')">Moda/Retail</button>
+                <button class="filter-btn" onclick="filterTable('informatica')">Informatica</button>
+                <button class="filter-btn" onclick="filterTable('categorie')">Categorie Protette</button>
+                <button class="filter-btn" onclick="filterTable('cooperative')">Cooperative/Sociale</button>
+                <button class="filter-btn" onclick="filterTable('altro')">Altri Settori</button>
+            </div>
+        </div>
+        
+        <table id="jobTable">
+            <thead>
+                <tr>
+                    <th style="width: 25%">Settore</th>
+                    <th style="width: 40%">Sito Web</th>
+                    <th style="width: 35%">Tipo di Annunci</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="sector-tag settore-ristorazione">Ristorazione/Turismo</span></td>
+                    <td class="link-cell"><a href="https://www.jobintourism.it/" target="_blank">jobintourism.it</a></td>
+                    <td class="tipo-cell">Ristorazione e turismo generale</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-moda">Moda/Retail</span></td>
+                    <td class="link-cell"><a href="https://it.fashionjobs.com/" target="_blank">fashionjobs.com</a></td>
+                    <td class="tipo-cell">Moda e retail di lusso</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-categorie">Categorie Protette</span></td>
+                    <td class="link-cell"><a href="https://www.afolmet.it/offerte-categorie-protette/" target="_blank">afolmet.it</a></td>
+                    <td class="tipo-cell">Solo posizioni per L.68/99</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-categorie">Categorie Protette</span></td>
+                    <td class="link-cell"><a href="https://www.inclusyon.it/" target="_blank">inclusyon.it</a></td>
+                    <td class="tipo-cell">Solo posizioni per L.68/99</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-categorie">Categorie Protette</span></td>
+                    <td class="link-cell"><a href="https://inclusionjobday.com/" target="_blank">inclusionjobday.com</a></td>
+                    <td class="tipo-cell">Job day per L.68/99</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-arte">Arte/Comunicazione</span></td>
+                    <td class="link-cell"><a href="https://www.profilcultura.it/" target="_blank">profilcultura.it</a></td>
+                    <td class="tipo-cell">Comunicazione, grafica, teatro, social media</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-moda">Moda</span></td>
+                    <td class="link-cell"><a href="https://www.umana.it/per-le-persone/aree-specialistiche/moda-lusso/" target="_blank">umana.it - Moda/Lusso</a></td>
+                    <td class="tipo-cell">Addetti vendita, cucito, maglieria</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-gdo">GDO</span></td>
+                    <td class="link-cell"><a href="https://www.umana.it/per-le-persone/aree-specialistiche/gdo/" target="_blank">umana.it - GDO</a></td>
+                    <td class="tipo-cell">Grande Distribuzione Organizzata</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-informatica">Informatica</span></td>
+                    <td class="link-cell"><a href="https://reteinformaticalavoro.it/" target="_blank">reteinformaticalavoro.it</a></td>
+                    <td class="tipo-cell">Posizioni IT generiche</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-informatica">Informatica</span></td>
+                    <td class="link-cell"><a href="https://agmsolutions.net/" target="_blank">agmsolutions.net</a></td>
+                    <td class="tipo-cell">Consulenza, informatica, PM/PMO</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-informatica">Informatica</span></td>
+                    <td class="link-cell"><a href="https://www.iprogrammatori.it/" target="_blank">iprogrammatori.it</a></td>
+                    <td class="tipo-cell">Programmazione e sviluppo</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-cooperative">Cooperative</span></td>
+                    <td class="link-cell"><a href="https://www.coopmatch.it/default.asp" target="_blank">coopmatch.it</a></td>
+                    <td class="tipo-cell">Educatori, OSS, assistenza</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-cooperative">Cooperative</span></td>
+                    <td class="link-cell"><a href="https://koinecoopsociale.it/" target="_blank">koinecoopsociale.it</a></td>
+                    <td class="tipo-cell">Educatori</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-cooperative">Cooperative</span></td>
+                    <td class="link-cell"><a href="https://www.coesacoopsoc.it/lavora-con-noi/" target="_blank">coesacoopsoc.it</a></td>
+                    <td class="tipo-cell">Educatori, OSS, assistenza</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-sociale">Sociale/No Profit</span></td>
+                    <td class="link-cell"><a href="https://www.job4good.it/" target="_blank">job4good.it</a></td>
+                    <td class="tipo-cell">Diversi ruoli nel terzo settore</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-categorie">Categorie Protette</span></td>
+                    <td class="link-cell"><a href="https://www.diversityday.it/prossimi-eventi/" target="_blank">diversityday.it</a></td>
+                    <td class="tipo-cell">Career day per categorie protette</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-generico">Generico/Medio-Alto</span></td>
+                    <td class="link-cell"><a href="https://www.oktopous.it/ricerche-attive/elenco-annunci/" target="_blank">oktopous.it</a></td>
+                    <td class="tipo-cell">Società ricerca e selezione, profili medio/alti</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-beauty">Beauty/Healthcare</span></td>
+                    <td class="link-cell"><a href="https://www.jobonbeauty.com/it/offerte-di-lavoro/" target="_blank">jobonbeauty.com</a></td>
+                    <td class="tipo-cell">Settore beauty e healthcare</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-ristorazione">Ristorazione/Turismo</span></td>
+                    <td class="link-cell"><a href="https://turismojob.it/" target="_blank">turismojob.it</a></td>
+                    <td class="tipo-cell">Animatori e hotellerie</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-ristorazione">Ristorazione/Turismo</span></td>
+                    <td class="link-cell"><a href="https://www.clubmedjobs.com/en" target="_blank">clubmedjobs.com</a></td>
+                    <td class="tipo-cell">Ristorazione, hotellerie e animazione</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-ristorazione">Ristorazione/Turismo</span></td>
+                    <td class="link-cell"><a href="https://www.lavoroturismo.it/" target="_blank">lavoroturismo.it</a></td>
+                    <td class="tipo-cell">Ristorazione, personale, housekeeping</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-informatica">Informatica</span></td>
+                    <td class="link-cell"><a href="https://stackoverflowjobs.com/" target="_blank">stackoverflowjobs.com</a></td>
+                    <td class="tipo-cell">Informatica, tutti i ruoli</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-internazionale">Internazionale</span></td>
+                    <td class="link-cell"><a href="https://englishjobs.it/in/milano/marketing" target="_blank">englishjobs.it</a></td>
+                    <td class="tipo-cell">Posizioni in inglese, vari settori</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-finanza">Finanza</span></td>
+                    <td class="link-cell"><a href="https://www.efinancialcareers.it/" target="_blank">efinancialcareers.it</a></td>
+                    <td class="tipo-cell">Finanza e ruoli correlati</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-informatica">Grafica/Informatica</span></td>
+                    <td class="link-cell"><a href="https://lookerstudio.google.com/reporting/2f39b56e-7393-4aa2-9fd5-bf8bf615c95f/page/5koHB" target="_blank">lookerstudio.google.com</a></td>
+                    <td class="tipo-cell">Videogiochi e programmazione, 3D artist e simili</td>
+                </tr>
+                <tr>
+                    <td><span class="sector-tag settore-generico">Multi-settore</span></td>
+                    <td class="link-cell"><a href="https://www.jobsinmilan.com/" target="_blank">jobsinmilan.com</a></td>
+                    <td class="tipo-cell">Aggregatore di annunci vari settori</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="note">
+            <strong>📝 Note:</strong> Valutazioni basate su affidabilità, aggiornamento annunci e specializzazione. 
+            Alcuni siti potrebbero richiedere registrazione per accedere a tutte le funzionalità.
+        </div>
+        
+        <div class="stats">
+            <strong>📊 Statistiche:</strong> <span id="totalSites">26</span> siti totali | 
+            <span id="visibleSites">26</span> visualizzati | 
+            Ultimo aggiornamento: Agosto 2025
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const table = document.getElementById('jobTable');
+        const tbody = table.getElementsByTagName('tbody')[0];
+        const rows = Array.from(tbody.getElementsByTagName('tr'));
+        const visibleSitesSpan = document.getElementById('visibleSites');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            filterRows(searchTerm);
+        });
+
+        function filterRows(searchTerm = '', category = 'all') {
+            let visibleCount = 0;
+            
+            rows.forEach(row => {
+                const settore = row.cells[0].textContent.toLowerCase();
+                const link = row.cells[1].textContent.toLowerCase();
+                const tipo = row.cells[2].textContent.toLowerCase();
+                
+                const matchesSearch = searchTerm === '' || 
+                    settore.includes(searchTerm) || 
+                    link.includes(searchTerm) || 
+                    tipo.includes(searchTerm);
+                
+                const matchesCategory = category === 'all' || 
+                    (category === 'ristorazione' && settore.includes('ristorazione')) ||
+                    (category === 'moda' && settore.includes('moda')) ||
+                    (category === 'informatica' && settore.includes('informatica')) ||
+                    (category === 'categorie' && settore.includes('categorie')) ||
+                    (category === 'cooperative' && (settore.includes('cooperative') || settore.includes('sociale'))) ||
+                    (category === 'altro' && !settore.includes('ristorazione') && !settore.includes('moda') && 
+                     !settore.includes('informatica') && !settore.includes('categorie') && 
+                     !settore.includes('cooperative') && !settore.includes('sociale'));
+                
+                if (matchesSearch && matchesCategory) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            visibleSitesSpan.textContent = visibleCount;
+        }
+
+        function filterTable(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter rows
+            const searchTerm = searchInput.value.toLowerCase();
+            filterRows(searchTerm, category);
+        }
+
+        // Make filterTable function global
+        window.filterTable = filterTable;
+    </script>
+</body>
+</html>
